@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ead3d5">
+<title>Dear Lala — from Adam</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+:root{--ink:#644f53;--rose:#ad7181;--paper:#fffaf1;--line:#eadbd1;--cover:#945c70}
+*{box-sizing:border-box}
+html{min-height:100%;background:#ead3d5}
+body{margin:0;min-height:100svh;padding:22px 12px 26px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 12%,#fff6ef 0,transparent 38%),radial-gradient(ellipse at 90% 85%,#dcb9c0 0,transparent 42%),#ead3d5}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(#926a6c .7px,transparent .7px);background-size:8px 8px}
+.wrap{width:min(100%,560px);position:relative;z-index:1;text-align:center}
+.mast{margin:0 0 16px}
+.mast .eyebrow{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#98717b;font-weight:700}
+.mast h1{font:500 clamp(28px,7vw,38px) 'Playfair Display',serif;color:#754e5b;margin:7px 0 4px}
+.mast p{font-size:11px;color:#987b80;margin:0}
+.book-shell{height:min(66svh,570px);min-height:450px;position:relative;perspective:1400px;filter:drop-shadow(0 22px 22px #76515a32)}
+.book{position:absolute;inset:0;border-radius:10px 15px 15px 10px;background:#f3e8df;padding:9px;box-shadow:inset 8px 0 10px #8b5c5a20}
+.paper{height:100%;width:100%;position:relative;overflow:hidden;border-radius:5px 9px 9px 5px;background:linear-gradient(90deg,#f4eadd 0,#fffaf1 5%,#fffaf1 100%);box-shadow:inset 0 0 28px #a8785b0b;transform-origin:left center;transition:transform .48s cubic-bezier(.2,.72,.18,1),opacity .25s ease}
+.paper:before{content:"";position:absolute;inset:13px;border:1px solid var(--line);pointer-events:none}
+.paper:after{content:"";position:absolute;inset:95px 34px 62px 34px;pointer-events:none;opacity:.36;background:repeating-linear-gradient(to bottom,transparent 0,transparent 30px,#eadfd7 31px)}
+.paper.turning{transform:rotateY(-9deg) translateX(5px);opacity:.35}
+.paper-inner{height:100%;position:relative;z-index:1;display:flex;flex-direction:column;text-align:left;padding:clamp(27px,6vw,40px) clamp(27px,7vw,43px) 0;min-height:0}
+.paper-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(16px,4vh,26px)}
+.kicker{font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:#b1818b;font-weight:700;line-height:1.5}
+.heart{font-size:22px;color:#d3a0a8;flex:none}
+h2{font:500 clamp(24px,6vw,31px)/1.2 'Playfair Display',serif;color:#805664;margin:0 0 16px}
+.copy{font:500 clamp(17px,4.2vw,20px)/1.48 'Caveat',cursive;color:#655255;letter-spacing:.05px;flex:1;min-height:0;overflow:hidden;padding-bottom:8px}
+.copy p{margin:0 0 11px;break-inside:avoid}
+.copy .signature{break-inside:avoid}
+.copy .emphasis{font-weight:700;color:#a8667c}
+.copy .signature{font-size:29px;color:#a8667c;text-align:right;margin-top:15px}
+.page-footer{height:48px;flex:none;margin-top:0;display:flex;align-items:center;justify-content:center;border-top:1px solid #eadfd7;position:relative;background:#fffaf1}
+.page-number{font:600 14px 'Caveat',cursive;color:#b18a91;letter-spacing:.12em}
+.footer-flower{position:absolute;right:0;color:#d2a1a8;font-size:15px}
+.cover{position:absolute;inset:0;border-radius:10px 15px 15px 10px;background:linear-gradient(140deg,#ae7785,#945c70 62%,#794b5d);transform-origin:left center;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.2,.72,.18,1);z-index:5;color:#fff5ed;box-shadow:inset 7px 0 14px #ffffff18,inset -8px 0 16px #48293635}
+.cover:before{content:"";position:absolute;inset:14px;border:1px solid #f9e6dc88;border-radius:7px}
+.cover.open{transform:rotateY(-158deg)}
+.cover-front,.cover-inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;backface-visibility:hidden}
+.cover-inside{transform:rotateY(180deg);background:#f5e8df;color:#845866;border-radius:10px 15px 15px 10px}
+.cover .tiny{font-size:9px;letter-spacing:.3em;text-transform:uppercase;opacity:.86}
+.cover .decor{font-size:25px;letter-spacing:8px;margin:18px 0 9px}
+.cover h2{font:500 clamp(44px,11vw,60px)/1.05 'Playfair Display',serif;color:#fff5ed;margin:9px 0 12px}
+.cover .script{font:600 25px 'Caveat',cursive}
+.cover .date{font-size:9px;letter-spacing:.2em;margin-top:22px;opacity:.85}
+.open-btn{margin-top:28px;border:1px solid #fff0e8;background:#fff4ed;color:#8b5869;border-radius:30px;padding:12px 22px;font:700 10px 'DM Sans';letter-spacing:.12em;cursor:pointer}
+.cover-inside .script{font-size:35px;margin:18px 0}
+.cover-inside p{font-size:12px;line-height:1.8;max-width:210px}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px}
+.nav button{border:1px solid #c99da5;background:#fff8f2;color:#805663;padding:11px 17px;border-radius:30px;font:600 11px 'DM Sans';cursor:pointer;box-shadow:0 5px 14px #81555d17;transition:transform .2s}
+.nav button:hover:not(:disabled){transform:translateY(-2px)}
+.nav button:disabled{opacity:.38;cursor:default}
+.counter{min-width:92px;font-size:10px;color:#98777e;font-variant-numeric:tabular-nums}
+.hint{font:16px 'Caveat',cursive;color:#916c76;margin-top:10px}
+.music-pill{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:7px 10px 7px 13px;border:1px solid #d8b5b9;border-radius:30px;background:#fff8f2d9;color:#865e69;font-size:10px;letter-spacing:.03em;box-shadow:0 5px 14px #81555d12}
+.music-dot{font-size:15px;color:#b16f83}.music-pill a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#a66c7e;color:white;text-decoration:none;font-size:12px;flex:none}
+.music-help{font:14px 'Caveat',cursive;color:#916c76;margin:7px 12px 0}
+@media(max-width:420px){body{padding:16px 10px 22px}.mast{margin-bottom:13px}.book-shell{height:min(68svh,570px);min-height:445px}.book{padding:7px}.paper-inner{padding:27px 27px 0}.paper:after{inset:88px 28px 58px}.paper-top{margin-bottom:15px}.copy{font-size:18px;line-height:1.45}.copy p{margin-bottom:9px}.page-footer{height:45px}.nav{gap:7px}.nav button{padding:10px 12px;font-size:10px}.counter{min-width:75px}}
+@media(max-height:680px){.book-shell{height:64svh;min-height:400px}.mast{margin-bottom:10px}.paper-inner{padding-top:23px}.paper-top{margin-bottom:12px}.copy{line-height:1.45}.copy p{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <header class="mast"><div class="eyebrow">a little birthday letter</div><h1>Dear Lala,</h1><p>ada surat kecil dari Adam buat kamu ♡</p></header>
+ <section class="book-shell" aria-label="Diary ulang tahun Lala">
+  <div class="book"><article class="paper" id="paper"><div class="paper-inner" id="paperContent"></div></article></div>
+  <div class="cover" id="cover">
+   <div class="cover-front">
+    <div class="tiny">a birthday letter from Adam</div><div class="decor">✿ ♡ ✿</div>
+    <h2>Dear<br>Lala</h2><div class="script">tomatku, waifuku, cintaku</div>
+    <div class="date">DIBUAT KHUSUS BUAT LALA</div>
+    <button class="open-btn" id="openBtn">BUKA DIARINYA ↗</button>
+   </div>
+   <div class="cover-inside">
+    <div class="tiny">for my favorite girl</div><div class="script">Lalaadut ♡</div>
+    <p>Semoga hari ini banyak senyumnya, banyak bahagianya, dan banyak hal baik yang datang.</p>
+   </div>
+  </div>
+ </section>
+ <nav class="nav" aria-label="Navigasi halaman">
+  <button id="prevBtn" disabled>← Sebelumnya</button><span class="counter" id="counter">Sampul</span><button id="nextBtn" disabled>Berikutnya →</button>
+ </nav>
+ <div class="hint" id="hint">buka dulu yaa, Lala ♡</div>
+ <div class="music-pill" id="musicPill"><span class="music-dot">♫</span><span id="musicLabel">lagu khusus buat Lala</span><a id="musicLink" href="https://www.youtube.com/watch?v=HM3DeT4UXqM&amp;t=96s" target="_blank" rel="noopener noreferrer" aria-label="Putar lagu di YouTube">▶</a></div>
+ <div class="music-help">tekan tombol ▶ untuk membuka lagu di YouTube dari bagian lirik pilihan Adam ♡</div>
+</main>
+<script>
+const pages=[
+ {tag:'halaman 01 · hari spesial kamu',title:'HAPPY BIRTHDAY, LALAAADUT!',body:`<p class="emphasis">HAPPY BIRTHDAY, LALAAADUT TOMATKU, WAIFUKU, CINTAKU, PEREMPUAN PALING ADAM CINTAI!! ❤️</p>`},
+ {tag:'halaman 02 · buat sayang Adam',title:'Selamat ulang tahun, sayang',body:`<p>Selamat ulang tahun yaa, sayanggg. Nggak kerasa sekarang Lala udah nambah umur lagi.</p>`},
+ {tag:'halaman 03 · doa Adam buat Lala',title:'Semoga selalu diberi yang baik',body:`<p>Semoga di umur yang sekarang Lala selalu dikasih kesehatan, kebahagiaan, dan segala hal baik yang mungkin selama ini Lala harapkan.</p>`},
+ {tag:'halaman 04 · jangan lupa bahagia',title:'Tetap jadi diri sendiri, yaa',body:`<p>Adam berharap Lala bisa terus jadi diri sendiri, jangan terlalu sering nyalahin diri sendiri, jangan lupa bahagia, dan jangan ngerasa sendirian kalau lagi ada masalah.</p>`},
+ {tag:'halaman 05 · kalau hari terasa berat',title:'Pelan-pelan aja, sayang',body:`<p>Kalau ada hari-hari yang berat, semoga Lala selalu punya alasan buat tetap kuat dan semangat ngejalaninnya.</p>`},
+ {tag:'halaman 06 · terima kasih',title:'Makasih udah hadir',body:`<p>Makasih yaa udah hadir di hidup Adam ini, sayaanggg. Makasih udah jadi Lala yang Adam kenal dengan segala tingkahnya, manjanya, cerewetnya, dan hal-hal kecil lainnya.</p>`},
+ {tag:'halaman 07 · hal kecil tentang Lala',title:'Yang bikin Adam sayang',body:`<p>Hal-hal yang kadang bikin Adam geleng-geleng kepala, tapi justru itu yang bikin Adam sayang sama Lala.</p>`},
+ {tag:'halaman 08 · dari Adam',title:'Adam masih mau belajar',body:`<p>Adam mungkin masih banyak kurangnya, masih sering bikin kesel, kadang nyebelin juga, tapi Adam mau terus belajar buat jadi lebih baik.</p>`},
+ {tag:'halaman 09 · cerita kita',title:'Semoga masih banyak cerita',body:`<p>Adam seneng bisa kenal Lala, bisa punya cerita sama Lala, dan semoga kita masih bisa terus bareng buat bikin lebih banyak cerita ke depannya.</p>`},
+ {tag:'halaman 10 · penutup kecil',title:'Happy birthday, Lalaadut',body:`<p>Pokoknya hari ini Lala harus bahagia, jangan kebanyakan sedih, jangan lupa buat selalu jadi perempuan ceria yang Adam kenal, dan jangan lupa kalau ada Adam yang sayang banget sama Laladut.</p><p>Sekali lagi, happy birthday yaa sayangg, perempuan kesayangan Adam. Semoga tahun ini jadi tahun yang baik buat Lala.</p><p class="signature">ilovpiyu laladut ❤️<br>— Adam</p>`}
+];
+const paper=document.getElementById('paper'),content=document.getElementById('paperContent'),cover=document.getElementById('cover');
+const openBtn=document.getElementById('openBtn'),prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn'),counter=document.getElementById('counter'),hint=document.getElementById('hint');
+let current=-1,opened=false,busy=false;
+function render(index,animate=true){
+ if(busy)return;busy=true;
+ if(animate){paper.classList.add('turning');setTimeout(()=>show(index),190);setTimeout(()=>{paper.classList.remove('turning');busy=false},500)}
+ else{show(index);busy=false}
+}
+function fitPage(){
+ const copy=content.querySelector('.copy');
+ if(!copy)return;
+ let size=window.matchMedia('(max-width:420px)').matches?18:20;
+ copy.style.fontSize=size+'px';
+ copy.style.lineHeight='1.45';
+ // Kecilkan tulisan sedikit demi sedikit sampai seluruh isi, termasuk tanda tangan, muat di atas nomor halaman.
+ while(copy.scrollHeight>copy.clientHeight+1 && size>14){size-=0.5;copy.style.fontSize=size+'px'}
+}
+function show(index){
+ current=index;const p=pages[index];
+ content.innerHTML=`<div class="paper-top"><div class="kicker">${p.tag}</div><div class="heart">♡</div></div><h2>${p.title}</h2><div class="copy">${p.body}</div><div class="page-footer"><span class="page-number">${String(index+1).padStart(2,'0')}</span><span class="footer-flower">✿</span></div>`;
+ requestAnimationFrame(fitPage);
+ counter.textContent=`Halaman ${index+1} / 10`;
+ prevBtn.disabled=index===0;nextBtn.disabled=index===pages.length-1;
+ nextBtn.textContent=index===pages.length-1?'Selesai ♡':'Berikutnya →';
+ hint.textContent=index===pages.length-1?'sampai di halaman terakhir. ilovpiyu, Lala ♡':'baca pelan-pelan yaa, sayang ♡';
+}
+const VIDEO_ID='HM3DeT4UXqM';
+// Tautan langsung ke YouTube pada titik awal yang dipilih.
+const SONG_START=96;
+const musicLink=document.getElementById('musicLink');
+musicLink.href=`https://www.youtube.com/watch?v=${VIDEO_ID}&t=${SONG_START}s`;
+function openDiary(){if(opened)return;opened=true;cover.classList.add('open');render(0,false);openBtn.disabled=true}
+function goNext(){if(!opened||current>=pages.length-1)return;render(current+1)}
+function goPrev(){if(!opened)return;if(current>0)render(current-1);else{opened=false;current=-1;cover.classList.remove('open');counter.textContent='Sampul';prevBtn.disabled=true;nextBtn.disabled=true;hint.textContent='buka dulu yaa, Lala ♡';openBtn.disabled=false}}
+openBtn.addEventListener('click',openDiary);nextBtn.addEventListener('click',goNext);prevBtn.addEventListener('click',goPrev);window.addEventListener('resize',()=>{if(opened)fitPage()});
+</script>
+</body>
+</html>
